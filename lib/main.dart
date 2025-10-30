@@ -140,65 +140,62 @@ import 'package:flutter/material.dart';
 // }
 
 //exercise 4
-// void main() {
-//   runApp(MyApp());
-// }
+// ignore: file_names
+import 'package:flutter/material.dart';
 
-// class MyApp extends StatelessWidget {
-//   @override
-//   Widget build(BuildContext context) {
-//     return MaterialApp(
-//       home: Scaffold(
-//         backgroundColor: Colors.blueGrey[100],
-//         body: Center(
-//           child: Padding(
-//             padding: EdgeInsets.all(30),
-//             child: Column(
-//               mainAxisAlignment: MainAxisAlignment.center,
-//               children: [
-//                 CustomCard(text: "OOP", color: Colors.blue[100]),
-//                 CustomCard(text: "DART", color: Colors.blue[300]),
-//                 CustomCard(text: "FLUTTER", color: Colors.blue[600]),
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
+void main() {
+  runApp(
+    MaterialApp(
+      home: Container(
+        padding: EdgeInsets.all(30),
+        child: Column(
+          children: [
+            CustomCard(title: 'OOP', color: Colors.blue.shade100),
+            CustomCard(title: 'DART', color: Colors.blue.shade300),
+            CustomCard(
+              title: 'FLUTTER',
+              gradient: LinearGradient(
+                colors: [Colors.blue.shade300, Colors.blue.shade600],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
 
-// //  Custom Stateless Widget
-// class CustomCard extends StatelessWidget {
-//   final String text;
-//   final Color? color;
+class CustomCard extends StatelessWidget {
+  final String title;
+  final Color? color;
+  final Gradient? gradient;
+  final EdgeInsets margin;
+  final BorderRadius borderRadius;
 
-//   const CustomCard({
-//     super.key,
-//     required this.text,
-//     this.color = Colors.blue, // default value
-//   });
+  const CustomCard({
+    super.key,
+    required this.title,
+    this.color,
+    this.gradient,
+    this.margin = const EdgeInsets.only(bottom: 20),
+    this.borderRadius = const BorderRadius.all(Radius.circular(20)),
+  });
 
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       margin: EdgeInsets.symmetric(vertical: 20),
-//       height: 60,
-//       width: double.infinity,
-//       decoration: BoxDecoration(
-//         color: color,
-//         borderRadius: BorderRadius.circular(30),
-//       ),
-//       child: Center(
-//         child: Text(
-//           text,
-//           style: TextStyle(
-//             fontSize: 24,
-//             fontWeight: FontWeight.bold,
-//             color: Colors.white,
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTextStyle.merge(
+      style: const TextStyle(decoration: TextDecoration.none),
+      child: Container(
+        margin: margin,
+        decoration: BoxDecoration(
+          color: gradient == null ? color : null,
+          gradient: gradient,
+          borderRadius: borderRadius,
+        ),
+        padding: const EdgeInsets.all(16),
+        alignment: Alignment.center,
+        child: Text(title, style: const TextStyle(color: Colors.white)),
+      ),
+    );
+  }
+}
