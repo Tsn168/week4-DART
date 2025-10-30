@@ -33,11 +33,7 @@ class CustomCard extends StatelessWidget {
   final String text;
   final Color? color;
 
-  const CustomCard({
-    super.key,
-    required this.text,
-    this.color = Colors.blue, // default value
-  });
+  const CustomCard({super.key, required this.text, this.color = Colors.blue});
 
   @override
   Widget build(BuildContext context) {
